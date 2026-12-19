@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23facc15'/%3E%3Cpath d='M21 11.5a6 6 0 1 0 0 9V16h-5' fill='none' stroke='%23111827' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <title>Grumbleton U Campus Merch Mess</title>
+  <meta name="description" content="A fictional campus merch store that makes buying free stuff maddening. Everything costs ₹0.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,700;1,700&family=Creepster&family=Monoton&family=Pacifico&family=Press+Start+2P&family=Rock+Salt&family=Special+Elite&family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#bag">Skip to the bag (the scenic route is longer)</a>
+
+  <div id="app">
+    <div class="marquee" aria-hidden="true"><span>★ FREE ★ MERCH ★ NOTHING COSTS NOTHING ★ PLEASE ENJOY THE CAPTCHAS ★ THE PIGEON IS WATCHING ★ FREE ★ MERCH ★ NOTHING COSTS NOTHING ★ PLEASE ENJOY THE CAPTCHAS ★ THE PIGEON IS WATCHING ★</span></div>
+    <!-- Top bar -->
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="logo" href="#top" aria-label="Grumbleton U Merch">
+          <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M21 11.5a6 6 0 1 0 0 9V16h-5" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Grumbleton U <em>Merch</em></span>
+        </a>
+        <div class="nav-actions">
+          <button type="button" id="soundBtn" class="chip" aria-pressed="true">Sound: on</button>
+          <label class="chip" for="judge"><input type="checkbox" id="judge"> Judge mode</label>
+          <button type="button" id="bagJump" class="btn primary sm">Bag (<span id="bagCount">0</span>)</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-in">
+        <p class="eyebrow">Official campus merch · entirely fictional</p>
+        <h1>Free merch. <span>Hard-earned.</span></h1>
+        <p class="lede">Every item costs ₹0. Getting one takes patience, steady hands and a sense of humour. Judges can switch on Judge mode in the top bar for shorter waits and fewer ads.</p>
+        <ul class="pills">
+          <li>6 items</li>
+          <li>₹0 each</li>
+          <li>Captchas for everything</li>
+          <li>Ads included</li>
+          <li>Cookies, chat &amp; a pigeon cursor</li>
+          <li>Optional survey</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PART 1: unhelpful sort / filter controls -->
+    <div class="wrap">
+      <section class="toolbar" aria-label="Sort and filter">
+        <label class="tfield" for="sort">
+          <span>Sort by</span>
+          <select id="sort">
+            <option value="least" selected>Least Popular (our favourite)</option>
+            <option value="mystery">Most Mysterious</option>
+            <option value="smell">Smell (A–Z)</option>
+            <option value="vibe">Heaviest Vibe First</option>
+            <option value="backwards">Alphabetical, from the wrong end</option>
+          </select>
+        </label>
+
+        <fieldset class="tfield filters">
+          <legend>Filters (tick to banish)</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" data-hide="wearable"> Wearables, go away</label>
+            <label class="chip"><input type="checkbox" data-hide="drink"> Drinkware, begone</label>
+            <label class="chip"><input type="checkbox" data-hide="paper"> Paper things, shoo</label>
+          </div>
+        </fieldset>
+
+        <div class="tfield slider">
+          <label for="maxPrice">Max price: Reasonable ↔ Unreasonable</label>
+          <input id="maxPrice" type="range" min="0" max="100" value="50">
+          <output id="sliderMsg" aria-live="polite">Filter applied to a parallel universe. This one is unaffected.</output>
+        </div>
+
+        <button type="button" id="clearFilters" class="btn ghost shy">Clear filters (shy)</button>
+      </section>
+    </div>
+
+    <div class="wrap shell">
+      <!-- PART 2: merch grid -->
+      <main id="main">
+        <p id="resultCount" class="result-count" aria-live="polite"></p>
+        <section id="grid" class="grid" aria-label="Merch cards"></section>
+      </main>
+
+      <!-- PART 3: shopping bag -->
+      <aside id="bag" class="bag" aria-labelledby="bagTitle">
+        <h2 id="bagTitle" tabindex="-1">Your Shopping Bag <small>(more of a sack)</small></h2>
+
+        <p id="bagEmpty" class="bag-empty">Nothing here yet. The bag is as empty as a Monday 8 a.m. lecture hall.</p>
+        <ul id="bagList" class="bag-list"></ul>
+        <p class="bag-note" id="qtyNote" hidden>Quantity buttons are backwards. The bag is unionised. Max 3 each.</p>
+
+        <form id="couponForm" class="coupon" autocomplete="off">
+          <label for="couponIn">Coupon code <em>(optional and pointless; type it backwards, we're quirky)</em></label>
+          <div class="coupon-row">
+            <input id="couponIn" type="text" placeholder="e.g. YRRUHS">
+            <button type="submit" class="btn ghost">Apply, maybe</button>
+          </div>
+        </form>
+
+        <dl class="totals">
+          <div><dt>Subtotal</dt><dd>₹0.00</dd></div>
+          <div><dt>Discount</dt><dd id="discountLine">−₹0.00</dd></div>
+          <div class="grand"><dt>Total</dt><dd>₹0.00 <small>(we checked twice, then lost count)</small></dd></div>
+        </dl>
+
+        <p id="bagMsg" class="msg" aria-live="polite"></p>
+        <button type="button" id="checkoutBtn" class="btn danger lg block" disabled>Proceed to Drama</button>
+      </aside>
+    </div>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p>Grumbleton U is a fictional university. No real payments, brands or logos were harmed in the making of this prototype. Laughter is synthesised in your browser; no audio files are used.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PART 4: checkout pop-up chain (rendered by script.js) -->
+  <div id="overlay" class="overlay" hidden>
+    <div id="dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"></div>
+  </div>
+
+  <!-- Random captcha puzzles -->
+  <div id="capOverlay" class="overlay cap" hidden>
+    <div id="capDialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="capTitle"></div>
+  </div>
+
+  <!-- Confusing login gate (3 rounds) -->
+  <div id="login" class="overlay login" hidden>
+    <div id="loginCard" class="dialog" role="dialog" aria-modal="true" aria-labelledby="loginTitle"></div>
+  </div>
+
+  <!-- Very long loading screen -->
+  <div id="loader" class="loader" hidden>
+    <div class="loader-card">
+      <svg class="loader-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M21 11.5a6 6 0 1 0 0 9V16h-5" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2 id="loaderTitle"></h2>
+      <p id="loaderStage" class="loader-stage" aria-live="polite"></p>
+      <div class="meter" role="progressbar" aria-labelledby="loaderTitle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="loaderBar"></span></div>
+      <p class="loader-pct"><span id="loaderPct">0</span>%</p>
+      <p id="loaderTip" class="loader-tip"></p>
+    </div>
+  </div>
+
+  <div id="adLayer"></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
