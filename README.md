@@ -28,9 +28,6 @@ Open index.html in a browser.
 
 For best results, serve it from a local server instead of opening the file directly:
 
-bash
-python3 -m http.server 8000
-# then visit http://localhost:8000
 
 Fonts load from Google Fonts, so an internet connection is needed for the intended look. Without one, the site falls back to system fonts.
 
